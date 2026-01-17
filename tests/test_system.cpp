@@ -19,7 +19,7 @@ void testJobCreation() {
     assert(j2.isColor() == true);
     assert(j1.isColor() == false);
     
-    std::cout << " ✅ PASS\n";
+    std::cout << "  PASS\n";
 }
 
 void testScoreCalculation() {
@@ -48,7 +48,7 @@ void testScoreCalculation() {
     assert(j1.currentScore >= 0.0 && j1.currentScore <= 1.0);
     assert(j2.currentScore >= 0.0 && j2.currentScore <= 1.0);
     
-    std::cout << " ✅ PASS\n";
+    std::cout << "  PASS\n";
 }
 
 void testPriorityQueue() {
@@ -78,7 +78,7 @@ void testPriorityQueue() {
     assert(second.id == 2);
     assert(third.id == 3);
     
-    std::cout << " ✅ PASS\n";
+    std::cout << "  PASS\n";
 }
 
 void testWaitTimeAging() {
@@ -101,7 +101,7 @@ void testWaitTimeAging() {
     // Le job plus ancien devrait avoir un meilleur score
     assert(oldJob.currentScore > newJob.currentScore);
     
-    std::cout << " ✅ PASS\n";
+    std::cout << "  PASS\n";
 }
 
 void testConcurrentSubmission() {
@@ -133,7 +133,7 @@ void testConcurrentSubmission() {
     scheduler.waitIdle();
     assert(scheduler.getStats().totalCompleted == 15);
     
-    std::cout << " ✅ PASS\n";
+    std::cout << "  PASS\n";
 }
 
 void testCompatibilityScore() {
@@ -154,7 +154,7 @@ void testCompatibilityScore() {
     // N&B devrait avoir un léger avantage sur la même imprimante
     assert(bwJob.currentScore > colorJob.currentScore);
     
-    std::cout << " ✅ PASS\n";
+    std::cout << "  PASS\n";
 }
 
 void testStatistics() {
@@ -180,7 +180,7 @@ void testStatistics() {
     assert(stats.getAvgWaitTime() >= 0.0);
     assert(stats.getAvgTurnaroundTime() > 0.0);
     
-    std::cout << " ✅ PASS\n";
+    std::cout << "  PASS\n";
 }
 
 int main() {

@@ -61,12 +61,12 @@ void runSimulation(int numPrinters, int durationSec) {
         if (t.joinable()) t.join();
     }
     
-    std::cout << "\n⏳ Attente de la fin des travaux en cours...\n" << std::endl;
+    std::cout << "\n Attente de la fin des travaux en cours...\n" << std::endl;
     scheduler.waitIdle();
     
     if (statusThread.joinable()) statusThread.join();
     
-    std::cout << "\n🎉 SIMULATION TERMINÉE\n" << std::endl;
+    std::cout << "\n SIMULATION TERMINÉE\n" << std::endl;
     scheduler.printStatus();
 }
 
@@ -74,7 +74,7 @@ void testConcurrentArrival(int numPrinters, int numJobs) {
     Config config;
     Scheduler scheduler(config, numPrinters);
     
-    std::cout << "\n🧪 TEST: Arrivées simultanées avec " 
+    std::cout << "\n TEST: Arrivées simultanées avec " 
               << numPrinters << " imprimante(s)\n" << std::endl;
     
     // Créer batch de jobs
@@ -103,7 +103,7 @@ void testConcurrentArrival(int numPrinters, int numJobs) {
     
     scheduler.waitIdle();
     
-    std::cout << "\n✅ Test terminé\n" << std::endl;
+    std::cout << "\n Test terminé\n" << std::endl;
     scheduler.printStatus();
 }
 

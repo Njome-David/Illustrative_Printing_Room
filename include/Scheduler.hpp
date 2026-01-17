@@ -15,6 +15,7 @@
 #include <iostream>
 #include <iomanip>
 #include <sstream>
+#include <cmath>
 
 struct Statistics {
     std::atomic<int> totalSubmitted{0};   // Que fait cette ligne ??
@@ -40,6 +41,20 @@ struct Statistics {
         }
         return sum / completedJobs.size();
     }
+/*
+    double getStdDevWaitTime() const {
+        std::lock_guard<std::mutex> lock(statsMutex);
+        if (completedJobs.empty()) return 0.0;
+
+        double sum = 0;
+        for (const auto& j : completedJobs) {
+            // sum += std::chrono::duration<double>(j.startTime - j.arrivalTime).count();
+            sum += (j.getWaitTime())*(j.getWaitTime());
+        }
+
+        double variance = (sum / completedJobs.size()) - (getAvgWaitTime()*getAvgWaitTime());
+        return std::sqrt(variance);
+    }*/
     
     double getAvgTurnaroundTime() const {
         std::lock_guard<std::mutex> lock(statsMutex);
@@ -176,13 +191,13 @@ public:
             if (printer->isBusy()) {
                 auto job = printer->getCurrentJob();
                 if (job) {
-                    oss << ("🟡 " + printer->getFormattedName() + ": Job #" + 
+                    oss << (printer->getFormattedName() + ": Job #" + 
                            std::to_string(job->id) + " " + job->userName);
                 }
             } else {
-                oss << ("🟢 " + printer->getFormattedName() + ": LIBRE");
+                oss << (printer->getFormattedName() + ": LIBRE");
             }
-            oss << "   |\n";
+            oss << " |\n";
         }
         
         oss << "|--------------------------------------------|\n";
@@ -279,7 +294,7 @@ private:
         stats.addCompleted(job);
         
         std::ostringstream oss;
-        oss << "✅ " << printers[printerId]->getFormattedName() 
+        oss << "** " << printers[printerId]->getFormattedName() 
             << " a terminé Job #" << job.id << " (" << job.userName << ") "
             << "- Attente: " << std::fixed << std::setprecision(2)
             << std::chrono::duration<double>(job.startTime - job.arrivalTime).count() << "s";
