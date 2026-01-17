@@ -31,7 +31,7 @@ public:
         job.currentScore = P + D + W + C;
     }
     
-    void setConfig(const Config& cfg) { config = cfg; }  //Utile ??
+    void setConfig(const Config& cfg) { config = cfg; }  
     const Config& getConfig() const { return config; }
 };
 

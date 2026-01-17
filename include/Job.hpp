@@ -26,7 +26,7 @@ public:
     
     static std::atomic<int> nextId;  //Compteur pour les IDs de chaque job
     
-    // Constructeur vide, utile ??
+    
     Job() 
         : id(++nextId), userName(""), durationSec(0), priority(3),priorityName(""),
           type(PrintType::BW), assignedPrinter(-1), currentScore(0.0)

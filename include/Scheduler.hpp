@@ -18,7 +18,7 @@
 #include <cmath>
 
 struct Statistics {
-    std::atomic<int> totalSubmitted{0};   // Que fait cette ligne ??
+    std::atomic<int> totalSubmitted{0};   
     std::atomic<int> totalCompleted{0};
     std::atomic<int> inQueue{0};
     
@@ -26,7 +26,7 @@ struct Statistics {
     mutable std::mutex statsMutex;
     
     void addCompleted(const Job& job) {
-        std::lock_guard<std::mutex> lock(statsMutex);  // Pourquoi le mutex?
+        std::lock_guard<std::mutex> lock(statsMutex);  
         completedJobs.push_back(job);
     }
     
@@ -77,7 +77,7 @@ private:
     std::priority_queue<Job> jobQueue;
     Statistics stats;
 
-    // Nouvelle variable pour la fenêtre de groupement
+    // Variable pour la fenêtre de groupement
     std::chrono::milliseconds batchWindow{20};  // 20ms de fenêtre
     
     std::mutex queueMutex;

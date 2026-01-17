@@ -13,10 +13,10 @@ class Printer {
 private:
     int id;
     std::string name;
-    bool prefersBW;  //Utile?? Toutes les imprimantes peuvent imprimer en couleur mais préfèrent N&B
+    bool prefersBW;  //Toutes les imprimantes peuvent imprimer en couleur mais préfèrent N&B
     
     std::atomic<bool> busy;
-    std::atomic<bool> stopFlag;  //Pourquoi atomic?
+    std::atomic<bool> stopFlag;  
     
     mutable std::mutex mtx;
     std::condition_variable cv;
@@ -44,7 +44,7 @@ public:
         }
     }
     
-    bool isBusy() const { return busy.load(); }  //Ou est l'interet?
+    bool isBusy() const { return busy.load(); }  
     
     bool assignJob(const Job& job) {
         std::lock_guard<std::mutex> lock(mtx);
@@ -55,7 +55,7 @@ public:
         currentJob->startTime = std::chrono::steady_clock::now();
         busy = true;
         
-        cv.notify_one();    //Reveille l'imprimante??
+        cv.notify_one();    
         return true;
     }
     
@@ -81,7 +81,7 @@ private:
         while (!stopFlag) {
             std::unique_lock<std::mutex> lock(mtx);
             
-            cv.wait(lock, [this]() {    // Ca fait quoi??
+            cv.wait(lock, [this]() {   
                 return stopFlag || (busy && currentJob.has_value()); 
             });
             
