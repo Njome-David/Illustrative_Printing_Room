@@ -146,7 +146,7 @@ int main() {
                 while (1) {
                 std::cout << "Nombre d'imprimantes: ";
                 std::cin >> numPrinters;
-                std::cout << "Nombre d'utlisateurs: ";
+                std::cout << "Duree de la simulation: ";
                 std::cin >> durationSec;
                 if (numPrinters > 0 && numPrinters <= MAX_PRINTERS && durationSec > 0 && durationSec < MAX_DURATION) {
                     break;

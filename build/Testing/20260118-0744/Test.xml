@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Site BuildName="(empty)"
+	BuildStamp="20260118-0744-Experimental"
+	Name="(empty)"
+	Generator="ctest-3.28.3"
+	CompilerName=""
+	CompilerVersion=""
+	OSName="Linux"
+	Hostname="DESKTOP-Dave26"
+	OSRelease="6.8.0-90-generic"
+	OSVersion="#91-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 18 14:14:30 UTC 2025"
+	OSPlatform="x86_64"
+	Is64Bits="1"
+	VendorString="GenuineIntel"
+	VendorID="Intel Corporation"
+	FamilyID="6"
+	ModelID="69"
+	ProcessorCacheSize="3072"
+	NumberOfLogicalCPU="4"
+	NumberOfPhysicalCPU="2"
+	TotalVirtualMemory="2047"
+	TotalPhysicalMemory="7846"
+	LogicalProcessorsPerPhysical="2"
+	ProcessorClockFrequency="798.106"
+	>
+	<Testing>
+		<StartDateTime>Jan 18 08:44 WAT</StartDateTime>
+		<StartTestTime>1768722259</StartTestTime>
+		<TestList/>
+		<EndDateTime>Jan 18 08:44 WAT</EndDateTime>
+		<EndTestTime>1768722259</EndTestTime>
+		<ElapsedMinutes>0</ElapsedMinutes>
+	</Testing>
+</Site>
