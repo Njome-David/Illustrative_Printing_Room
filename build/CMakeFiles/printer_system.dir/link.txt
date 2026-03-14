@@ -1,1 +1,0 @@
-/usr/bin/g++ -g CMakeFiles/printer_system.dir/src/main.cpp.o -o printer_system 
