@@ -1,0 +1,54 @@
+# --- Compiled Objects & Executables ---
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+
+# --- CMake ---
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.cmake
+
+# --- Testing ---
+*.gcov
+*.gcda
+*.gcno
+coverage/
+
+# --- Dependencies ---
+*.d
+lib/
+include/*/
+
+# --- Logs ---
+*.log
+
+# --- Temporary Files ---
+*~
+*.tmp
+*.bak
+
+# --- System Files ---
+.clang-format
+.clang-tidy
+
+# --- IDEs / Editors ---
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --- OS Specific ---
+.DS_Store
+Thumbs.db
+
+
+# Ignore the contents of build/, but keep the folder itself
+build/*
+!build/.gitkeep
+
