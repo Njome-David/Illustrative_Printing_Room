@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Système d'Impression Intelligent</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d1810 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, #d32f2f 0%, #ff6f00 100%);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(211, 47, 47, 0.3);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+        }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.8;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #ff6f00;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            border: 2px solid rgba(211, 47, 47, 0.3);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .section-title {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            color: #ff6f00;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid rgba(255, 111, 0, 0.3);
+            padding-bottom: 10px;
+        }
+
+        .queue-item {
+            background: linear-gradient(135deg, rgba(211, 47, 47, 0.2) 0%, rgba(255, 111, 0, 0.1) 100%);
+            border-left: 4px solid #ff6f00;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .queue-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(255, 111, 0, 0.3);
+        }
+
+        .job-info {
+            flex: 1;
+        }
+
+        .job-id {
+            font-weight: bold;
+            color: #ff6f00;
+            font-size: 1.1em;
+        }
+
+        .job-details {
+            display: flex;
+            gap: 15px;
+            margin-top: 5px;
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .badge-priority {
+            background: linear-gradient(135deg, #d32f2f 0%, #ff6f00 100%);
+        }
+
+        .badge-bw {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .badge-color {
+            background: linear-gradient(135deg, #ff6f00 0%, #ffa726 100%);
+        }
+
+        .score-badge {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: #ff6f00;
+        }
+
+        .printer-card {
+            background: linear-gradient(135deg, rgba(211, 47, 47, 0.15) 0%, rgba(255, 111, 0, 0.05) 100%);
+            border: 2px solid rgba(211, 47, 47, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: transform 0.2s;
+            position: relative;
+        }
+
+        .printer-card:hover {
+            transform: scale(1.02);
+            border-color: #ff6f00;
+        }
+
+        .printer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .printer-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        .status-indicator {
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .status-busy {
+            background: linear-gradient(135deg, #d32f2f 0%, #ff6f00 100%);
+        }
+
+        .status-idle {
+            background: rgba(76, 175, 80, 0.3);
+            border: 2px solid #4caf50;
+            color: #4caf50;
+        }
+
+        .current-job {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #d32f2f;
+            margin-top: 10px;
+        }
+
+        .completed-jobs {
+            margin-top: 15px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .completed-job {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            border-left: 3px solid rgba(76, 175, 80, 0.5);
+            font-size: 0.9em;
+        }
+
+        .completed-jobs-title {
+            font-size: 0.95em;
+            color: #ff6f00;
+            margin-bottom: 10px;
+            opacity: 0.8;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            opacity: 0.5;
+            font-style: italic;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #d32f2f 0%, #ff6f00 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(211, 47, 47, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #4caf50 0%, #66bb6a 100%);
+            color: white;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-danger {
+            background: rgba(244, 67, 54, 0.2);
+            color: #f44336;
+            border: 2px solid #f44336;
+            padding: 6px 12px;
+            font-size: 0.9em;
+        }
+
+        .btn-danger:hover {
+            background: rgba(244, 67, 54, 0.4);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #d32f2f 0%, #ff6f00 100%);
+            transition: width 0.3s;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #d32f2f 0%, #ff6f00 100%);
+            border-radius: 4px;
+        }
+
+        .time-info {
+            font-size: 0.85em;
+            opacity: 0.7;
+            margin-top: 5px;
+        }
+
+        .delete-printer-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(244, 67, 54, 0.2);
+            border: 2px solid #f44336;
+            color: #f44336;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+
+        .delete-printer-btn:hover {
+            background: #f44336;
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        @media (max-width: 1200px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🖨️ Système d'Impression Intelligent</h1>
+            <div class="stats-bar">
+                <div class="stat-card">
+                    <div class="stat-label">Jobs Soumis</div>
+                    <div class="stat-value" id="totalSubmitted">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">En Attente</div>
+                    <div class="stat-value" id="inQueue">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Terminés</div>
+                    <div class="stat-value" id="totalCompleted">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Attente Moy.</div>
+                    <div class="stat-value" id="avgWait">0.0s</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Turnaround Moy.</div>
+                    <div class="stat-value" id="avgTurnaround">0.0s</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="controls">
+            <button class="btn btn-primary" onclick="addRandomJob()">➕ Ajouter Job</button>
+            <button class="btn btn-primary" onclick="addMultipleJobs()">➕ Ajouter 5 Jobs</button>
+            <button class="btn btn-primary" onclick="addMassiveJobs()">➕➕ Ajouter 15 Jobs</button>
+            <button class="btn btn-secondary" onclick="toggleSimulation()">
+                <span id="simBtn">▶️ Démarrer Simulation</span>
+            </button>
+            <button class="btn btn-success" onclick="addPrinter()">🖨️ Ajouter Imprimante</button>
+            <button class="btn btn-secondary" onclick="resetSystem()">🔄 Reset Système</button>
+            <button class="btn btn-secondary" onclick="clearCompleted()">🗑️ Effacer Historique</button>
+        </div>
+
+        <div class="main-grid">
+            <div class="section">
+                <div class="section-title">
+                    📋 File d'Attente
+                    <span style="margin-left: auto; font-size: 0.8em;" id="queueCount">0 jobs</span>
+                </div>
+                <div id="queueContainer"></div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">
+                    🖨️ Imprimantes
+                    <span style="margin-left: auto; font-size: 0.8em;" id="printerCount">3 imprimantes</span>
+                </div>
+                <div id="printersContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const config = {
+            alpha: 0.35,
+            beta: 0.25,
+            gamma: 0.30,
+            delta: 0.10,
+            minPrintTime: 3,
+            maxPrintTime: 10,
+            maxWaitingTime: 30
+        };
+
+        const names = ["Alice", "Bob", "Charlie", "David", "Eve", "Frank", "Grace", "Henry", "Ivy", "Jack"];
+        const printerNames = ["Kirk", "Spock", "McCoy", "Scotty", "Uhura", "Sulu", "Chekov", "Picard", "Riker", "Data"];
+        const priorityNames = ["Etudiant", "Charge de TD", "Professeur", "Administration", "Examen"];
+
+        // État du système
+        let jobId = 0;
+        let queue = [];
+        let printers = [];
+        let completedJobs = [];
+        let simulationRunning = false;
+        let simulationInterval = null;
+
+        // Initialiser les imprimantes
+        function initPrinters() {
+            printers = [];
+            for (let i = 0; i < 3; i++) {
+                printers.push({
+                    id: i,
+                    name: printerNames[i],
+                    busy: false,
+                    currentJob: null,
+                    completedJobs: [],
+                    startTime: null
+                });
+            }
+        }
+
+        // Calculer le score d'un job
+        function calculateScore(job, printer) {
+            const now = Date.now();
+            const waitTime = (now - job.arrivalTime) / 1000;
+            
+            const P = config.alpha * (job.priority / 5.0);
+            const D = config.beta * (1.0 - (job.duration - config.minPrintTime) / (config.maxPrintTime - config.minPrintTime));
+            const W = config.gamma * Math.min(waitTime / config.maxWaitingTime, 1.0);
+            const C = config.delta * (job.type === 'BW' ? 1.0 : 0.8); // N&B = 1.0, Couleur = 0.8
+            
+            return P + D + W + C;
+        }
+
+        // Créer un job aléatoire
+        function createRandomJob() {
+            const prioIndex = Math.floor(Math.random() * 5);
+            return {
+                id: ++jobId,
+                userName: names[Math.floor(Math.random() * names.length)],
+                duration: Math.floor(Math.random() * (config.maxPrintTime - config.minPrintTime + 1)) + config.minPrintTime,
+                priority: prioIndex + 1,
+                priorityName: priorityNames[prioIndex],
+                type: Math.random() < 0.3 ? 'COLOR' : 'BW',
+                arrivalTime: Date.now(),
+                score: 0
+            };
+        }
+
+        // Ajouter un job à la queue
+        function addJob(job) {
+            job.score = calculateScore(job, printers[0]);
+            queue.push(job);
+            queue.sort((a, b) => {
+                if (Math.abs(b.score - a.score) < 0.0001) {
+                    return a.id - b.id; // FIFO en cas d'égalité
+                }
+                return b.score - a.score;
+            });
+            updateUI();
+            tryAssignJobs();
+        }
+
+        // Assigner les jobs aux imprimantes
+        function tryAssignJobs() {
+            for (let printer of printers) {
+                if (!printer.busy && queue.length > 0) {
+                    const job = queue.shift();
+                    printer.busy = true;
+                    printer.currentJob = job;
+                    printer.startTime = Date.now();
+                    
+                    setTimeout(() => {
+                        finishJob(printer);
+                    }, job.duration * 1000);
+                }
+            }
+            updateUI();
+        }
+
+        // Terminer un job
+        function finishJob(printer) {
+            if (printer.currentJob) {
+                const job = printer.currentJob;
+                job.endTime = Date.now();
+                job.waitTime = (printer.startTime - job.arrivalTime) / 1000;
+                job.turnaroundTime = (job.endTime - job.arrivalTime) / 1000;
+                
+                printer.completedJobs.unshift(job);
+                completedJobs.push(job);
+                
+                if (printer.completedJobs.length > 10) {
+                    printer.completedJobs.pop();
+                }
+            }
+            
+            printer.busy = false;
+            printer.currentJob = null;
+            printer.startTime = null;
+            
+            updateUI();
+            tryAssignJobs();
+        }
+
+        // Mettre à jour les scores
+        function updateScores() {
+            queue.forEach(job => {
+                job.score = calculateScore(job, printers[0]);
+            });
+            queue.sort((a, b) => {
+                if (Math.abs(b.score - a.score) < 0.0001) {
+                    return a.id - b.id;
+                }
+                return b.score - a.score;
+            });
+        }
+
+        // Interface utilisateur
+        function updateUI() {
+            // Statistiques
+            document.getElementById('totalSubmitted').textContent = jobId;
+            document.getElementById('inQueue').textContent = queue.length;
+            document.getElementById('totalCompleted').textContent = completedJobs.length;
+            
+            if (completedJobs.length > 0) {
+                const avgWait = completedJobs.reduce((sum, j) => sum + j.waitTime, 0) / completedJobs.length;
+                const avgTurnaround = completedJobs.reduce((sum, j) => sum + j.turnaroundTime, 0) / completedJobs.length;
+                document.getElementById('avgWait').textContent = avgWait.toFixed(2) + 's';
+                document.getElementById('avgTurnaround').textContent = avgTurnaround.toFixed(2) + 's';
+            }
+
+            // File d'attente
+            const queueContainer = document.getElementById('queueContainer');
+            document.getElementById('queueCount').textContent = queue.length + ' jobs';
+            
+            if (queue.length === 0) {
+                queueContainer.innerHTML = '<div class="empty-state">Aucun job en attente</div>';
+            } else {
+                queueContainer.innerHTML = queue.map(job => `
+                    <div class="queue-item">
+                        <div class="job-info">
+                            <div class="job-id">Job #${job.id} - ${job.userName}</div>
+                            <div class="job-details">
+                                <span class="badge badge-priority">${job.priorityName}</span>
+                                <span class="badge ${job.type === 'COLOR' ? 'badge-color' : 'badge-bw'}">
+                                    ${job.type === 'COLOR' ? '🎨 Couleur' : '⚫ N&B'}
+                                </span>
+                                <span>⏱️ ${job.duration}s</span>
+                                <span>⏳ ${((Date.now() - job.arrivalTime) / 1000).toFixed(1)}s</span>
+                            </div>
+                        </div>
+                        <div class="score-badge">${job.score.toFixed(3)}</div>
+                    </div>
+                `).join('');
+            }
+
+            // Imprimantes
+            const printersContainer = document.getElementById('printersContainer');
+            document.getElementById('printerCount').textContent = printers.length + ' imprimante(s)';
+            
+            printersContainer.innerHTML = printers.map(printer => {
+                const progress = printer.busy && printer.currentJob ? 
+                    ((Date.now() - printer.startTime) / (printer.currentJob.duration * 1000) * 100) : 0;
+                
+                return `
+                    <div class="printer-card">
+                        ${printers.length > 1 ? `<button class="delete-printer-btn" onclick="deletePrinter(${printer.id})">✕</button>` : ''}
+                        <div class="printer-header">
+                            <div class="printer-name">Imprimante_${printer.id + 1} (${printer.name})</div>
+                            <div class="status-indicator ${printer.busy ? 'status-busy' : 'status-idle'}">
+                                ${printer.busy ? '🔴 OCCUPÉE' : '🟢 LIBRE'}
+                            </div>
+                        </div>
+                        
+                        ${printer.busy && printer.currentJob ? `
+                            <div class="current-job">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <div class="job-id">Job #${printer.currentJob.id} - ${printer.currentJob.userName}</div>
+                                        <div class="job-details">
+                                            <span class="badge badge-priority">${printer.currentJob.priorityName}</span>
+                                            <span class="badge ${printer.currentJob.type === 'COLOR' ? 'badge-color' : 'badge-bw'}">
+                                                ${printer.currentJob.type === 'COLOR' ? '🎨 Couleur' : '⚫ N&B'}
+                                            </span>
+                                            <span>⏱️ ${printer.currentJob.duration}s</span>
+                                        </div>
+                                    </div>
+                                    <div style="font-size: 1.5em;">${Math.min(100, progress).toFixed(0)}%</div>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: ${Math.min(100, progress)}%"></div>
+                                </div>
+                            </div>
+                        ` : '<div style="text-align: center; padding: 20px; opacity: 0.5;">Aucun travail en cours</div>'}
+                        
+                        ${printer.completedJobs.length > 0 ? `
+                            <div class="completed-jobs">
+                                <div class="completed-jobs-title">✅ Derniers travaux terminés (${printer.completedJobs.length})</div>
+                                ${printer.completedJobs.map(job => `
+                                    <div class="completed-job">
+                                        <strong>Job #${job.id}</strong> - ${job.userName} 
+                                        (${job.type === 'COLOR' ? '🎨 Couleur' : '⚫ N&B'})
+                                        <div class="time-info">
+                                            Attente: ${job.waitTime.toFixed(2)}s | 
+                                            Turnaround: ${job.turnaroundTime.toFixed(2)}s
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Fonctions de contrôle
+        function addRandomJob() {
+            addJob(createRandomJob());
+        }
+
+        function addMultipleJobs() {
+            // Ajouter 5 jobs simultanément
+            for (let i = 0; i < 5; i++) {
+                addJob(createRandomJob());
+            }
+        }
+
+        function addMassiveJobs() {
+            // Ajouter 15 jobs simultanément
+            for (let i = 0; i < 15; i++) {
+                addJob(createRandomJob());
+            }
+        }
+
+        function addPrinter() {
+            const newId = printers.length;
+            const newName = printerNames[newId % printerNames.length];
+            printers.push({
+                id: newId,
+                name: newName,
+                busy: false,
+                currentJob: null,
+                completedJobs: [],
+                startTime: null
+            });
+            updateUI();
+            tryAssignJobs();
+        }
+
+        function deletePrinter(printerId) {
+            if (printers.length <= 1) {
+                alert("Impossible de supprimer la dernière imprimante!");
+                return;
+            }
+            
+            const printer = printers.find(p => p.id === printerId);
+            if (printer.busy) {
+                alert("Impossible de supprimer une imprimante en cours d'utilisation!");
+                return;
+            }
+            
+            printers = printers.filter(p => p.id !== printerId);
+            updateUI();
+        }
+
+        function resetSystem() {
+            if (simulationRunning) {
+                toggleSimulation();
+            }
+            jobId = 0;
+            queue = [];
+            completedJobs = [];
+            initPrinters();
+            updateUI();
+        }
+
+        function toggleSimulation() {
+            simulationRunning = !simulationRunning;
+            const btn = document.getElementById('simBtn');
+            
+            if (simulationRunning) {
+                btn.textContent = '⏸️ Arrêter Simulation';
+                simulationInterval = setInterval(() => {
+                    // Arrivées plus fréquentes et parfois multiples
+                    const rand = Math.random();
+                    if (rand < 0.3) {
+                        addJob(createRandomJob());
+                    } else if (rand < 0.5) {
+                        // Parfois 2-3 jobs en même temps
+                        const count = Math.floor(Math.random() * 3) + 2;
+                        for (let i = 0; i < count; i++) {
+                            addJob(createRandomJob());
+                        }
+                    }
+                    updateScores();
+                }, 800); // Plus rapide: toutes les 0.8s au lieu de 2s
+            } else {
+                btn.textContent = '▶️ Démarrer Simulation';
+                clearInterval(simulationInterval);
+            }
+        }
+
+        function clearCompleted() {
+            completedJobs = [];
+            printers.forEach(p => p.completedJobs = []);
+            updateUI();
+        }
+
+        // Initialisation
+        initPrinters();
+        updateUI();
+        
+        // Mise à jour périodique de l'UI
+        setInterval(updateUI, 100);
+    </script>
+</body>
+</html>
